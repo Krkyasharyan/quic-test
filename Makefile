@@ -1,7 +1,7 @@
 # QUIC Experimental Test Suite Makefile
 # ====================================
 
-.PHONY: help build test clean bench-rtt bench-loss bench-pps soak-2h
+.PHONY: help build fec test clean bench-rtt bench-loss bench-pps soak-2h
 
 # Default target
 help:
@@ -21,11 +21,14 @@ help:
 	@echo ""
 
 # Build all binaries
-build:
+build: fec
 	@echo "Building QUIC test suite..."
 	go build -o quic-test ./
 	go build -o quic-gui ./cmd/gui/
 	@echo "Build completed"
+
+fec:
+	@$(MAKE) -C internal/fec
 
 # Build client binary
 build-client:
