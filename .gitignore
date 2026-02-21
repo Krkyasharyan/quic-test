@@ -8,7 +8,6 @@ quic-test
 quic-test-experimental
 test-matrix
 test-matrix-runner
-dashboard
 experimental
 
 # Test binary, built with `go test -c`
